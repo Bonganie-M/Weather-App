@@ -233,6 +233,64 @@
     </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════
+     CONFLICT MODAL — shown when API data differs
+     significantly from stored data for a city
+════════════════════════════════════════════════════ -->
+<div id="conflictModal" class="modal-overlay hidden">
+    <div class="modal conflict-modal">
+
+        <div class="modal-header">
+            <div class="conflict-title-row">
+                <span class="material-symbols-outlined conflict-warn-icon">warning</span>
+                <h3>Data Conflict Detected</h3>
+            </div>
+            <button id="conflictCloseBtn" class="modal-close-btn">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <p id="conflictDescription" class="conflict-description"></p>
+
+        <!-- Side-by-side comparison -->
+        <div class="conflict-compare">
+            <div class="conflict-col conflict-col-stored">
+                <h5 class="conflict-col-label">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    Stored Data
+                </h5>
+                <div id="storedTemp"      class="conflict-value"></div>
+                <div id="storedCondition" class="conflict-meta"></div>
+                <div id="storedSynced"    class="conflict-age"></div>
+            </div>
+            <div class="conflict-divider"></div>
+            <div class="conflict-col conflict-col-live">
+                <h5 class="conflict-col-label">
+                    <span class="material-symbols-outlined">cloud_download</span>
+                    Live API Data
+                </h5>
+                <div id="liveTemp"      class="conflict-value"></div>
+                <div id="liveCondition" class="conflict-meta"></div>
+                <div id="liveNow"       class="conflict-age"></div>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <!-- Keep stored data, discard API result -->
+            <button id="conflictKeepBtn" class="modal-btn conflict-btn-keep">
+                <span class="material-symbols-outlined">inventory_2</span>
+                Keep Stored
+            </button>
+            <!-- Accept the new live API data -->
+            <button id="conflictAcceptBtn" class="modal-btn conflict-btn-accept">
+                <span class="material-symbols-outlined">cloud_download</span>
+                Use Live Data
+            </button>
+        </div>
+
+    </div>
+</div>
+
 <!-- Toast notifications -->
 <div id="toastContainer" class="toast-container"></div>
 

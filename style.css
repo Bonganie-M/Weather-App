@@ -730,3 +730,84 @@ body::before {
     from { opacity: 1; transform: translateY(0); }
     to   { opacity: 0; transform: translateY(10px); }
 }
+
+/* ===========================
+   CONFLICT MODAL
+=========================== */
+.conflict-modal { width: 320px; gap: 16px; }
+
+.conflict-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.conflict-warn-icon {
+    font-size: 20px;
+    color: rgba(255, 200, 80, 1);
+}
+
+.conflict-description {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.75;
+    line-height: 1.5;
+    background: rgba(255, 200, 80, 0.08);
+    border: 1px solid rgba(255, 200, 80, 0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.conflict-compare {
+    display: flex;
+    align-items: stretch;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.conflict-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+}
+
+.conflict-col-stored { background: rgba(255,255,255,0.03); }
+.conflict-col-live   { background: rgba(100,200,255,0.06); }
+.conflict-divider    { width: 1px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+
+.conflict-col-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.62rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.conflict-col-label .material-symbols-outlined { font-size: 13px; }
+.conflict-value { font-size: 1.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.5px; }
+.conflict-meta  { font-size: 0.72rem; font-weight: 500; opacity: 0.8; }
+.conflict-age   { font-size: 0.62rem; font-weight: 400; opacity: 0.5; margin-top: 2px; }
+
+.conflict-btn-keep {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+}
+
+.conflict-btn-keep .material-symbols-outlined { color: rgba(255,255,255,0.7); }
+
+.conflict-btn-accept {
+    background: rgba(100,200,255,0.18);
+    border: 1px solid rgba(100,200,255,0.3);
+    color: rgba(150,220,255,1);
+}
+
+.conflict-btn-accept .material-symbols-outlined { color: rgba(150,220,255,1); }
