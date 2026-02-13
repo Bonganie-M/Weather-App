@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Icons -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<main class="main-container">
+
+    <!-- SEARCH HEADER -->
+    <header class="input-container">
+        <input 
+            id="cityInput"
+            class="city-input"
+            type="text"
+            placeholder="Search City"
+            aria-label="Enter city name"
+        >
+        <button id="searchBtn" class="search-btn" aria-label="Search">
+            <span class="material-symbols-outlined">search</span>
+        </button>
+    </header>
+
+    <!-- DEFAULT STATE: shown on load, hidden after first search -->
+    <section id="searchMessage" class="section-message">
+        <span class="material-symbols-outlined search-icon-large">travel_explore</span>
+        <div class="message-text">
+            <h2>Search for a City</h2>
+            <p class="regular-txt">Enter a city name above to view current weather and forecasts.</p>
+        </div>
+    </section>
+
+    <!-- WEATHER SECTION: hidden by default, shown on successful search -->
+    <section id="weatherSection" class="weather-info hidden">
+
+        <!-- Location + Date -->
+        <div class="location-date-container">
+            <div class="location">
+                <span class="material-symbols-outlined">location_on</span>
+                <h4 id="locationText" class="country-txt"></h4>
+            </div>
+            <h5 id="currentDateText" class="current-date-txt regular-txt"></h5>
+        </div>
+
+        <!-- Weather Summary -->
+        <div class="weather-summary-container">
+            <img id="weatherIcon" class="weather-summary-img" alt="Weather icon">
+            <div class="weather-summary-info">
+                <h1 id="temperatureText" class="temp-txt"></h1>
+                <h3 id="conditionText" class="condition-txt regular-txt"></h3>
+            </div>
+        </div>
+
+        <!-- Humidity + Wind -->
+        <div class="weather-conditions-container">
+            <div class="condition-item">
+                <span class="material-symbols-outlined">water_drop</span>
+                <div class="condition-info">
+                    <h5 class="regular-txt">Humidity</h5>
+                    <h5 id="humidityText"></h5>
+                </div>
+            </div>
+            <div class="condition-item">
+                <span class="material-symbols-outlined">air</span>
+                <div class="condition-info">
+                    <h5 class="regular-txt">Wind Speed</h5>
+                    <h5 id="windSpeedText"></h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-section">
+            <h5 class="forecast-title regular-txt">
+                <span class="material-symbols-outlined">calendar_month</span>
+                5-DAY FORECAST
+            </h5>
+            <div id="forecastContainer" class="forecast-items-container">
+                <!-- Forecast items dynamically inserted -->
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ERROR: City not found -->
+    <section id="notFoundMessage" class="section-message hidden">
+        <span class="material-symbols-outlined error-icon">location_off</span>
+        <div class="message-text">
+            <h2>City Not Found</h2>
+            <p class="regular-txt">The city you searched for could not be found. Please check the spelling and try again.</p>
+        </div>
+    </section>
+
+    <!-- ERROR: Network/API error -->
+    <section id="networkErrorMessage" class="section-message hidden">
+        <span class="material-symbols-outlined error-icon">wifi_off</span>
+        <div class="message-text">
+            <h2>Connection Error</h2>
+            <p class="regular-txt">Unable to fetch weather data. Please check your internet connection and try again.</p>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
